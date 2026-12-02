@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pageTitle} + ' | Student Manager'">Student | Student Manager</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/students}">Student Manager</a>
+    <form th:action="@{/logout}" method="post">
+        <button class="button secondary" type="submit">Sign out</button>
+    </form>
+</header>
+<main class="container narrow">
+    <div class="page-heading">
+        <div>
+            <h1 th:text="${pageTitle}">Student</h1>
+            <p class="muted">Enter the student's details below.</p>
+        </div>
+    </div>
+    <form class="card form-card"
+          th:object="${student}"
+          th:action="${studentId == null} ? @{/students} : @{/students/{id}(id=${studentId})}"
+          method="post">
+        <label for="name">Name</label>
+        <input id="name" type="text" th:field="*{name}" maxlength="100" required>
+        <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" th:field="*{email}" maxlength="150" required>
+        <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+
+        <label for="course">Course</label>
+        <input id="course" type="text" th:field="*{course}" maxlength="100" required>
+        <p class="field-error" th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></p>
+
+        <label for="age">Age</label>
+        <input id="age" type="number" th:field="*{age}" min="1" max="120" required>
+        <p class="field-error" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></p>
+
+        <div class="form-actions">
+            <a class="button secondary" th:href="@{/students}">Cancel</a>
+            <button class="button primary" type="submit">Save student</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
